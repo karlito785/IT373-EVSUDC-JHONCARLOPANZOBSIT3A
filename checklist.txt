@@ -1,0 +1,6 @@
+Environment Checklist:
+✔ Python version installed and verified with `python --version`
+✔ Virtual environment (venv) created and activated
+✔ Django installed and verified with `django-admin --version`
+✔ Development server tested with `python manage.py runserver`
+✔ Git remote successfully set with `git remote -v`
