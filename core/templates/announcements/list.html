@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Announcements{% endblock %}
+
+{% block content %}
+    <h2>Announcements</h2>
+    {% for announcement in announcements %}
+        <h3><a href="{% url 'announcement_detail' announcement.id %}">{{ announcement.title }}</a></h3>
+        <p>{{ announcement.content|truncatechars:100 }}</p>
+    {% empty %}
+        <p>No announcements available.</p>
+    {% endfor %}
+{% endblock %}

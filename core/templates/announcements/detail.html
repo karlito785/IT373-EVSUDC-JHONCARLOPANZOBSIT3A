@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}{{ announcement.title }}{% endblock %}
+
+{% block content %}
+    <h2>{{ announcement.title }}</h2>
+    <p id="content">{{ announcement.content|truncatechars:200 }}</p>
+    <button id="toggleBtn">Read more</button>
+
+    <script>
+        const btn = document.getElementById("toggleBtn");
+        const content = document.getElementById("content");
+        let expanded = false;
+
+        btn.addEventListener("click", () => {
+            if (expanded) {
+                content.textContent = "{{ announcement.content|truncatechars:200 }}";
+                btn.textContent = "Read more";
+            } else {
+                content.textContent = "{{ announcement.content }}";
+                btn.textContent = "Show less";
+            }
+            expanded = !expanded;
+        });
+    </script>
+
+    <p><a href="{% url 'announcement_list' %}">← Back to list</a></p>
+{% endblock %}
